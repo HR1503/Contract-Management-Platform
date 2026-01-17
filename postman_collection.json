@@ -1,0 +1,277 @@
+{
+  "info": {
+    "name": "Contract Management Platform API",
+    "description": "API collection for Contract Management Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Blueprints",
+      "item": [
+        {
+          "name": "Create Blueprint",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Employment Contract\",\n  \"description\": \"Standard employment contract template\",\n  \"fields\": [\n    {\n      \"fieldType\": \"TEXT\",\n      \"label\": \"Employee Name\",\n      \"positionX\": 0,\n      \"positionY\": 0,\n      \"fieldOrder\": 0\n    },\n    {\n      \"fieldType\": \"DATE\",\n      \"label\": \"Start Date\",\n      \"positionX\": 0,\n      \"positionY\": 50,\n      \"fieldOrder\": 1\n    },\n    {\n      \"fieldType\": \"SIGNATURE\",\n      \"label\": \"Employee Signature\",\n      \"positionX\": 0,\n      \"positionY\": 100,\n      \"fieldOrder\": 2\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/blueprints",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "blueprints"]
+            }
+          }
+        },
+        {
+          "name": "Get All Blueprints",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/blueprints",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "blueprints"]
+            }
+          }
+        },
+        {
+          "name": "Get Blueprint by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/blueprints/{{blueprintId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "blueprints", "{{blueprintId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Blueprint",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:8080/api/blueprints/{{blueprintId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "blueprints", "{{blueprintId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contracts",
+      "item": [
+        {
+          "name": "Create Contract",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe Employment Contract\",\n  \"blueprintId\": \"{{blueprintId}}\",\n  \"fieldValues\": [\n    {\n      \"blueprintFieldId\": \"{{fieldId1}}\",\n      \"value\": \"John Doe\"\n    },\n    {\n      \"blueprintFieldId\": \"{{fieldId2}}\",\n      \"value\": \"2024-01-15\"\n    },\n    {\n      \"blueprintFieldId\": \"{{fieldId3}}\",\n      \"value\": \"John Doe\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/contracts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "contracts"]
+            }
+          }
+        },
+        {
+          "name": "Get All Contracts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/contracts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "contracts"]
+            }
+          }
+        },
+        {
+          "name": "Get Contracts by Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/contracts?status=CREATED",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "contracts"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "CREATED"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Contract by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/contracts/{{contractId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "contracts", "{{contractId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Contract Status to APPROVED",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/contracts/{{contractId}}/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "contracts", "{{contractId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Update Contract Status to SENT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SENT\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/contracts/{{contractId}}/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "contracts", "{{contractId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Update Contract Status to SIGNED",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SIGNED\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/contracts/{{contractId}}/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "contracts", "{{contractId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Update Contract Status to LOCKED",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"LOCKED\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/contracts/{{contractId}}/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "contracts", "{{contractId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Revoke Contract",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"REVOKED\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/contracts/{{contractId}}/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "contracts", "{{contractId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/contracts/dashboard",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "contracts", "dashboard"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
